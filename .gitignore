@@ -1,0 +1,12 @@
+# Ignore everything
+*
+
+# Let git look inside folders (still ignores their files)
+!*/
+
+# Allow-list: only these get tracked
+!.gitignore
+!README.md
+!*.c
+!*.h
+!Makefile
