@@ -1,6 +1,6 @@
 
 
-## Calling my function inside main
+## Declaring pointers and calling my function inside main
 
 Could not figure out how to call my function
 
