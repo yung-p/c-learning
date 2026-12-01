@@ -7,6 +7,5 @@
 # Allow-list: only these get tracked
 !.gitignore
 !README.md
-!*.c
-!*.h
+!Cheatsheet.md
 !Makefile
