@@ -2,7 +2,7 @@
 
 ## Declaring pointers and calling my function inside main
 
-Could not figure out how to call my function
+Could not figure out how to call my function:
 
 ```c
 double * f(double xvals[], double dx, int nsteps){
@@ -18,7 +18,7 @@ double * f(double xvals[], double dx, int nsteps){
 
         }
 
-        return F;
+        return F;}
 ```
 proper way to do is was with 
 
