@@ -36,3 +36,33 @@ if (F == NULL) {
     // Handle error
     return;
 ```
+
+
+## installing a library
+
+generally via ```c brew install```
+
+Then find flags 
+
+```c
+pkg-config --cflags <library>   # header locations: -I...
+pkg-config --libs <library>     # library location and name: -L... -l...
+```
+Put flags in the build 
+```c
+CC      = clang
+CFLAGS  = -std=c17 -Wall -Wextra -g $(shell pkg-config --cflags plplot)
+LDLIBS  = $(shell pkg-config --libs plplot)
+
+plot: plot.c
+	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
+```
+
+## specifying number of decimals to print 
+
+```c
+float floatnumbervalue = 42.3456;
+int numberofdecimals = 2;
+printf("%.*f", numberofdecimals, floatnumbervalue);
+
+```
