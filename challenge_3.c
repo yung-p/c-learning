@@ -13,42 +13,33 @@
 #include <math.h>  
 
 int main() {
-    int n_dec = 20; // number of decimals to print the number with 
+    int n_dec = 10; // number of decimals to print the number with 
 
-    int nterms = 100000; 
-    int s = 2;
+    int nterms = 15; 
+
+    long double pi_hat_old = 0.0;
 
     
-    
-    double zeta_old = 0.0;
-    double zeta_new;
-    double pi_hat = 0.0;
-    double term; 
 
-    // We specify the number of decimals needed. 
-    // Then we also need to know wether 
-    // the number of terms is sufficient for printing the correct amount of decimals
-    //
-    // This means for that zeta(2)_nterms < 1e-10 
+    for (int k = 0; k < nterms; ++k){
 
-    for (int i = 1; i < nterms; ++i){
-        printf("zeta_old_%d  = %.*f\n",i, n_dec, zeta_old);
+        printf("%.*Lf \n", n_dec ,pi_hat_old);
+        long factorial(const  int n);
+        long double numer = pow(2,k) * pow(factorial(k), 2);;
+        long double denom = factorial((2* k + 1 )); 
 
-        pi_hat  = sqrt(6 * zeta_old);
-        printf("pi_hat_%d = %.*f \n",i, n_dec, pi_hat);
+        long double pi_hat_new = pi_hat_old + (long double) 2 * (numer / denom ); 
 
-        term = 1 / pow(i, s);
-        zeta_new = zeta_old + term;
-        zeta_old = zeta_new;
-
-        
-        
+        pi_hat_old = pi_hat_new;
         }
-       
-    //printf("wassupppp\n"),
-    //printf( "%.*f \n", n_dec, zeta);
+
     return 0;
+}
 
-
-
+long factorial(const  int n)
+{
+    long f = 1;
+    for (int i=1; i<=n; ++i)
+        f *= i;
+    return f;
 }
